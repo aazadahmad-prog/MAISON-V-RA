@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAISON VÉRA — Luxury Creative Agency &amp; Executive Studio</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Pinyon Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Pinyon Script"', 'cursive'],
+          },
+          colors: {
+            bg: 'var(--color-bg)',
+            surface: 'var(--color-surface)',
+            surfaceAlt: 'var(--color-surface-alt)',
+            ink: 'var(--color-ink)',
+            muted: 'var(--color-muted)',
+            accent: 'var(--color-accent)',
+            accentSoft: 'var(--color-accent-soft)',
+            hairline: 'var(--color-hairline)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==================== MOODY LUXURY PALETTE VARIABLES ==================== */
+    :root,
+    [data-palette="obsidian"] {
+      --color-bg: #0D0C0B;
+      --color-surface: #161412;
+      --color-surface-alt: #1E1B18;
+      --color-ink: #F3EDE4;
+      --color-muted: rgba(243, 237, 228, 0.62);
+      --color-accent: #C8A97E;
+      --color-accent-soft: rgba(200, 169, 126, 0.14);
+      --color-hairline: rgba(243, 237, 228, 0.12);
+    }
+
+    [data-palette="espresso"] {
+      --color-bg: #1A1310;
+      --color-surface: #241B17;
+      --color-surface-alt: #2E221D;
+      --color-ink: #E8DDD0;
+      --color-muted: rgba(232, 221, 208, 0.64);
+      --color-accent: #D4B48C;
+      --color-accent-soft: rgba(212, 180, 140, 0.15);
+      --color-hairline: rgba(232, 221, 208, 0.13);
+    }
+
+    [data-palette="noir-sage"] {
+      --color-bg: #0F1412;
+      --color-surface: #161E1B;
+      --color-surface-alt: #1D2723;
+      --color-ink: #EFECE6;
+      --color-muted: rgba(239, 236, 230, 0.62);
+      --color-accent: #B3BFA8;
+      --color-accent-soft: rgba(179, 191, 168, 0.14);
+      --color-hairline: rgba(239, 236, 230, 0.12);
+    }
+
+    html, body {
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      overflow-x: hidden;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    ::selection {
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+    }
+
+    /* Subtle Film-Grain Overlay (SVG Turbulence) */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0.045;
+      mix-blend-mode: overlay;
+    }
+
+    /* Slow Infinite Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 34s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Rotating Circular Booking Badge */
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 22s linear infinite;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* Service Preview Crossfade */
+    .service-preview-fade {
+      transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom Thin Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--color-bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-hairline);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-accent);
+    }
+  </style>
+</head>
+
+<body class="bg-bg text-ink font-sans font-light leading-relaxed">
+
+  <!-- Subtle Editorial Film Grain Overlay -->
+  <svg class="film-grain w-full h-full" aria-hidden="true">
+    <filter id="grainFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grainFilter)" />
+  </svg>
+
+  <!-- ==================== 1. REFINED STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-500 border-b border-transparent">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex flex-col group focus:outline-none">
+        <span class="font-serif text-2xl sm:text-[26px] tracking-[0.2em] font-normal uppercase text-ink leading-none">MAISON VÉRA</span>
+        <span id="navTagline" class="text-[9px] uppercase tracking-[0.32em] text-accent mt-1">Creative Direction &amp; Brand Atelier</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-9" aria-label="Primary Navigation">
+        <a href="#about" class="text-[11px] uppercase tracking-[0.22em] text-muted hover:text-ink transition-colors">About</a>
+        <a href="#services" class="text-[11px] uppercase tracking-[0.22em] text-muted hover:text-ink transition-colors">Services</a>
+        <a href="#portfolio" class="text-[11px] uppercase tracking-[0.22em] text-muted hover:text-ink transition-colors">Portfolio</a>
+        <a href="#investment" class="text-[11px] uppercase tracking-[0.22em] text-muted hover:text-ink transition-colors">Investment</a>
+        <a href="#process" class="text-[11px] uppercase tracking-[0.22em] text-muted hover:text-ink transition-colors">Process</a>
+      </nav>
+
+      <!-- Desktop Inquire CTA & Mobile Hamburger -->
+      <div class="flex items-center gap-4">
+        <button data-open-inquiry class="hidden sm:inline-flex items-center gap-2.5 px-6 py-2.5 border border-accent/60 text-accent hover:bg-accent hover:text-bg text-[11px] uppercase tracking-[0.24em] font-medium transition-all duration-300">
+          <span>Inquire</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button id="mobileMenuOpenBtn" class="lg:hidden p-2 text-ink hover:text-accent transition-colors" aria-label="Open Navigation Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Luxury Menu Drawer -->
+  <div id="mobileMenuOverlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden">
+    <div id="mobileMenuDrawer" class="absolute top-0 right-0 h-full w-[82%] max-w-sm bg-surface border-l border-hairline p-8 flex flex-col justify-between translate-x-full transition-transform duration-500 ease-out">
+      <div class="flex items-center justify-between border-b border-hairline pb-5">
+        <span class="font-serif text-xl tracking-[0.2em] uppercase">MAISON VÉRA</span>
+        <button id="mobileMenuCloseBtn" class="p-2 text-muted hover:text-ink" aria-label="Close Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="flex flex-col gap-6 my-auto">
+        <a href="#about" class="mobile-nav-link font-serif text-3xl font-light text-ink hover:text-accent transition-colors">01. About</a>
+        <a href="#services" class="mobile-nav-link font-serif text-3xl font-light text-ink hover:text-accent transition-colors">02. Services</a>
+        <a href="#portfolio" class="mobile-nav-link font-serif text-3xl font-light text-ink hover:text-accent transition-colors">03. Portfolio</a>
+        <a href="#investment" class="mobile-nav-link font-serif text-3xl font-light text-ink hover:text-accent transition-colors">04. Investment</a>
+        <a href="#process" class="mobile-nav-link font-serif text-3xl font-light text-ink hover:text-accent transition-colors">05. Process</a>
+      </nav>
+
+      <div class="pt-6 border-t border-hairline space-y-4">
+        <button data-open-inquiry class="mobile-nav-link w-full py-3.5 bg-accent text-bg text-[11px] uppercase tracking-[0.25em] font-semibold">
+          Book a Discovery Call
+        </button>
+        <p class="text-[10px] uppercase tracking-[0.22em] text-muted text-center">Paris • New York • Worldwide</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. FULL-BLEED EDITORIAL HERO SECTION ==================== -->
+  <section id="top" class="relative min-h-screen flex items-center pt-28 pb-20 lg:pt-32 lg:pb-24 overflow-hidden">
+    <!-- Full-Bleed Moody Architectural Backdrop -->
+    <div class="absolute inset-0 z-0" style="background: linear-gradient(135deg, #161412 0%, #0D0C0B 100%)">
+      <img
+        id="heroBgImage"
+        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
+        alt="Moody luxury editorial studio interior"
+        class="w-full h-full object-cover opacity-35 scale-105 transition-all duration-1000"
+        onerror="this.style.display='none'"
+      />
+      <!-- Atmospheric Dark Vignette -->
+      <div class="absolute inset-0 bg-gradient-to-b from-bg/85 via-bg/55 to-bg"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-bg via-bg/60 to-transparent"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-7 space-y-7 reveal visible">
+          <div class="flex items-center gap-4">
+            <span class="h-px w-10 bg-accent"></span>
+            <span id="heroEyebrow" class="text-[11px] uppercase tracking-[0.3em] text-accent font-medium">
+              Bespoke Creative Atelier — Est. 2021
+            </span>
+          </div>
+
+          <h1 id="heroHeadline" class="font-serif font-light text-5xl sm:text-6xl lg:text-[74px] xl:text-[84px] leading-[1.02] tracking-[-0.01em] text-ink">
+            Editorial Brands Crafted for <em class="italic text-accent font-light">Iconic</em> Presence.
+          </h1>
+
+          <p id="heroSubheadline" class="max-w-xl text-sm sm:text-base text-muted leading-relaxed font-light">
+            We partner with discerning founders, luxury hospitality houses, and visionary creatives to architect moody digital flagships, high-converting Showit experiences, and timeless brand worlds.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a href="#services" class="px-8 py-4 bg-accent text-bg hover:bg-ink text-[11px] uppercase tracking-[0.24em] font-semibold transition-all duration-300">
+              Explore Services
+            </a>
+            <button data-open-inquiry class="px-8 py-4 border border-hairline hover:border-accent text-ink hover:text-accent text-[11px] uppercase tracking-[0.24em] font-medium transition-all duration-300">
+              Book a Discovery Call
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Showit Layered Portrait Collage + Rotating Badge -->
+        <div class="lg:col-span-5 relative flex justify-center lg:justify-end mt-6 lg:mt-0 reveal reveal-delay-2 visible">
+          <div class="relative w-full max-w-[380px] sm:max-w-[420px]">
+            <!-- Main Tall Arch / Framed Editorial Portrait -->
+            <div class="relative aspect-[3/4] w-full overflow-hidden border border-hairline bg-surface shadow-2xl" style="background: linear-gradient(160deg, #241F1B 0%, #0D0C0B 100%)">
+              <img
+                id="heroInsetImage"
+                src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=85"
+                alt="Editorial workspace styling"
+                class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-bg/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-[10px] uppercase tracking-[0.25em] text-ink/85">
+                <span id="heroFrameCaption">Atelier Vol. IV</span>
+                <span>01 / 04</span>
+              </div>
+            </div>
+
+            <!-- Overlapping Floating Accent Frame (Signature Showit Layering) -->
+            <div class="hidden sm:block absolute -left-12 -bottom-8 w-44 aspect-[4/5] border border-accent/40 bg-surface p-1.5 shadow-2xl">
+              <div class="w-full h-full overflow-hidden bg-surfaceAlt">
+                <img
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80"
+                  alt="Minimalist architectural detail"
+                  class="w-full h-full object-cover opacity-90"
+                  onerror="this.style.display='none'"
+                />
+              </div>
+            </div>
+
+            <!-- Rotating Circular Booking Badge -->
+            <button data-open-inquiry class="absolute -top-8 -right-4 sm:-right-8 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-bg/90 backdrop-blur-md border border-accent/40 flex items-center justify-center group hover:border-accent transition-colors shadow-xl" aria-label="Booking Q1 and Q2 Limited Spots">
+              <svg class="w-full h-full p-2 spin-slow text-accent" viewBox="0 0 120 120">
+                <defs>
+                  <path id="badgeCirclePath" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+                </defs>
+                <text fill="currentColor" font-size="9.3" font-weight="500" letter-spacing="2.8" class="uppercase font-sans">
+                  <textPath href="#badgeCirclePath">BOOKING Q1 / Q2 • LIMITED SPOTS • </textPath>
+                </text>
+              </svg>
+              <span class="absolute w-2 h-2 rounded-full bg-accent group-hover:scale-150 transition-transform"></span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SLOW INFINITE LUXURY MARQUEE ==================== -->
+  <div class="border-y border-hairline bg-surface/60 py-5 overflow-hidden select-none">
+    <div id="marqueeTrack" class="marquee-track flex items-center gap-12 text-xs sm:text-sm uppercase tracking-[0.28em] text-muted">
+      <!-- Populated dynamically via JS -->
+    </div>
+  </div>
+
+  <!-- ==================== 4. ASYMMETRICAL EDITORIAL ABOUT / MANIFESTO ==================== -->
+  <section id="about" class="py-24 lg:py-36 relative">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-12 items-center">
+        
+        <!-- Left Overlapping Collage (Main Workspace + Offset Portrait + Floating Gold Stat Card) -->
+        <div class="lg:col-span-6 relative pb-12 sm:pb-16 reveal">
+          <!-- Main Moody Workspace Photo -->
+          <div class="w-[86%] aspect-[4/5] overflow-hidden border border-hairline bg-surface" style="background: linear-gradient(135deg, #241F1B 0%, #0D0C0B 100%)">
+            <img
+              src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85"
+              alt="Moody luxury interior workspace"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'"
+            />
+          </div>
+
+          <!-- Offset Editorial Portrait -->
+          <div class="absolute right-0 bottom-0 w-[48%] aspect-[3/4] border border-hairline bg-bg p-2 shadow-2xl">
+            <div class="w-full h-full overflow-hidden bg-surfaceAlt">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85"
+                alt="Founder editorial portrait"
+                class="w-full h-full object-cover grayscale contrast-110 hover:grayscale-0 transition-all duration-700"
+                onerror="this.style.display='none'"
+              />
+            </div>
+          </div>
+
+          <!-- Floating Gold Stat Card -->
+          <div class="absolute top-8 right-2 sm:right-6 bg-surface/95 backdrop-blur-md border border-accent/45 px-6 py-5 shadow-2xl max-w-[190px]">
+            <div id="aboutFloatingStatNum" class="font-serif text-4xl font-light text-accent leading-none">98%</div>
+            <div id="aboutFloatingStatLabel" class="text-[10px] uppercase tracking-[0.22em] text-muted mt-2 leading-snug">Client Retention &amp; Referral Rate</div>
+          </div>
+        </div>
+
+        <!-- Right Editorial Story & Metrics -->
+        <div class="lg:col-span-6 lg:pl-8 space-y-7 reveal reveal-delay-1">
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] uppercase tracking-[0.3em] text-accent">01 — The Manifesto</span>
+          </div>
+
+          <h2 id="aboutHeading" class="font-serif font-light text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] text-ink">
+            Where Quiet Luxury Meets <em class="italic text-accent">Decisive</em> Execution.
+          </h2>
+
+          <p id="aboutBody1" class="text-sm sm:text-base text-muted leading-relaxed">
+            Founded on the belief that extraordinary brands should never feel hurried or generic, Maison Véra operates as an intimate creative partner. We strip away digital noise to reveal a visual identity that commands authority from the very first scroll.
+          </p>
+
+          <p id="aboutBody2" class="text-sm sm:text-base text-muted leading-relaxed">
+            Every engagement is intentionally limited—allowing us to immerse deeply in your positioning, craft custom editorial typography, and deliver a Showit presence that converts high-ticket inquiries effortlessly.
+          </p>
+
+          <!-- Signature Script Accent -->
+          <div class="pt-2 flex items-center gap-5">
+            <span class="font-script text-4xl sm:text-5xl text-accent tracking-wide">Véra Laurent</span>
+            <span class="h-px flex-1 bg-hairline"></span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-muted">Founder &amp; Director</span>
+          </div>
+
+          <!-- 3 Key Studio Metrics -->
+          <div id="aboutMetrics" class="grid grid-cols-3 gap-4 pt-6 border-t border-hairline">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. INTERACTIVE SIGNATURE SERVICES SHOWCASE ==================== -->
+  <section id="services" class="py-24 lg:py-32 bg-surface/50 border-y border-hairline">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.3em] text-accent block mb-3">02 — Signature Offerings</span>
+          <h2 id="servicesHeading" class="font-serif font-light text-4xl sm:text-5xl lg:text-[56px] leading-none text-ink">
+            Curated <em class="italic text-accent">Capabilities</em>
+          </h2>
+        </div>
+        <p class="max-w-md text-xs sm:text-sm text-muted">
+          Hover or select each discipline to preview our deliverables and editorial approach.
+        </p>
+      </div>
+
+      <!-- Split Interactive Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        
+        <!-- Left: 4 Numbered Editorial Rows (01–04) -->
+        <div id="servicesList" class="lg:col-span-7 divide-y divide-hairline border-y border-hairline reveal">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Right: Dynamic Moody Framed Preview Card -->
+        <div class="lg:col-span-5 reveal reveal-delay-1">
+          <div class="sticky top-28 bg-bg border border-hairline p-4 sm:p-5 shadow-2xl">
+            <div class="relative aspect-[4/3] overflow-hidden bg-surfaceAlt mb-5">
+              <img
+                id="servicePreviewImg"
+                src=""
+                alt="Service preview"
+                class="service-preview-fade w-full h-full object-cover"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-bg/75 via-transparent to-transparent"></div>
+              <span id="servicePreviewTag" class="absolute bottom-3.5 left-4 text-[10px] uppercase tracking-[0.26em] text-accent bg-bg/80 backdrop-blur-sm px-3 py-1 border border-accent/30">
+                01 / Discipline
+              </span>
+            </div>
+
+            <div id="servicePreviewBody" class="service-preview-fade space-y-4 px-1 pb-2">
+              <p id="servicePreviewDesc" class="text-sm text-muted leading-relaxed"></p>
+              <div class="pt-3 border-t border-hairline">
+                <span class="text-[10px] uppercase tracking-[0.24em] text-accent block mb-2.5">Key Deliverables</span>
+                <ul id="servicePreviewDeliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-ink/85">
+                  <!-- Populated via JS -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CURATED PORTFOLIO / SELECTED WORKS GRID ==================== -->
+  <section id="portfolio" class="py-24 lg:py-36">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.3em] text-accent block mb-3">03 — Selected Works</span>
+          <h2 id="portfolioHeading" class="font-serif font-light text-4xl sm:text-5xl lg:text-[56px] leading-none text-ink">
+            The Editorial <em class="italic text-accent">Archive</em>
+          </h2>
+        </div>
+        <p class="max-w-md text-xs sm:text-sm text-muted">
+          Select any engagement below to inspect the client brief, scope, and measurable results.
+        </p>
+      </div>
+
+      <!-- Asymmetrical Staggered 2-Column Editorial Masonry -->
+      <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. INVESTMENT / BESPOKE RETAINER PACKAGES ==================== -->
+  <section id="investment" class="py-24 lg:py-32 bg-surface/50 border-y border-hairline">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-[11px] uppercase tracking-[0.3em] text-accent block mb-3">04 — Investment</span>
+        <h2 id="investmentHeading" class="font-serif font-light text-4xl sm:text-5xl lg:text-[56px] leading-tight text-ink">
+          Bespoke <em class="italic text-accent">Engagements</em>
+        </h2>
+        <p id="investmentSub" class="text-xs sm:text-sm text-muted mt-4">
+          Transparent starting investments tailored to high-growth founders and luxury brands. Custom proposals are crafted following your discovery call.
+        </p>
+      </div>
+
+      <div id="packagesGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-7 lg:gap-8 items-stretch">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. THE 4-STEP EXPERIENCE (PROCESS) ==================== -->
+  <section id="process" class="py-24 lg:py-32">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.3em] text-accent block mb-3">05 — The Experience</span>
+          <h2 class="font-serif font-light text-4xl sm:text-5xl lg:text-[54px] leading-none text-ink">
+            A Seamless <em class="italic text-accent">Four-Step</em> Rhythm
+          </h2>
+        </div>
+        <span class="text-[11px] uppercase tracking-[0.24em] text-muted">High-Touch • White-Glove • Unhurried</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-hairline">
+        <!-- Step 01 -->
+        <div class="pt-8 pb-6 sm:pr-8 lg:border-r border-hairline reveal">
+          <span class="font-serif text-4xl italic text-accent/90 block mb-5">01.</span>
+          <h3 class="font-serif text-2xl font-normal text-ink mb-3">Inquiry &amp; Alignment</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Submit your vision through our private inquiry atelier. We meet for a 30-minute discovery session to ensure complete creative and operational synergy.
+          </p>
+        </div>
+
+        <!-- Step 02 -->
+        <div class="pt-8 pb-6 sm:px-6 lg:border-r border-hairline reveal reveal-delay-1">
+          <span class="font-serif text-4xl italic text-accent/90 block mb-5">02.</span>
+          <h3 class="font-serif text-2xl font-normal text-ink mb-3">Strategic Architecture</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            We map out your bespoke blueprint—aligning visual direction, Showit wireframes, or executive workflows before a single deliverable enters production.
+          </p>
+        </div>
+
+        <!-- Step 03 -->
+        <div class="pt-8 pb-6 sm:pr-8 lg:px-6 lg:border-r border-hairline reveal reveal-delay-2">
+          <span class="font-serif text-4xl italic text-accent/90 block mb-5">03.</span>
+          <h3 class="font-serif text-2xl font-normal text-ink mb-3">Elevated Execution</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Through curated milestones and private review rooms, we bring every detail to life with editorial precision, zero friction, and clear weekly touchpoints.
+          </p>
+        </div>
+
+        <!-- Step 04 -->
+        <div class="pt-8 pb-6 sm:pl-6 reveal reveal-delay-3">
+          <span class="font-serif text-4xl italic text-accent/90 block mb-5">04.</span>
+          <h3 class="font-serif text-2xl font-normal text-ink mb-3">Ongoing Refinement</h3>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Launch is only the beginning. We provide white-glove handover training, optimization audits, and optional ongoing retainer support as you scale.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. EDITORIAL CLIENT LOVE CAROUSEL ==================== -->
+  <section class="py-24 lg:py-32 bg-surface border-y border-hairline relative overflow-hidden">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 text-center reveal">
+      <span class="text-[11px] uppercase tracking-[0.3em] text-accent block mb-6">06 — Client Words</span>
+      
+      <!-- Oversized Editorial Quotation Mark -->
+      <div class="font-serif text-7xl sm:text-8xl leading-none text-accent/35 select-none -mb-6">“</div>
+
+      <!-- Quote Container -->
+      <div class="min-h-[210px] sm:min-h-[180px] flex flex-col justify-center">
+        <blockquote id="testimonialQuote" class="font-serif italic font-light text-2xl sm:text-3xl lg:text-[36px] leading-[1.35] text-ink transition-opacity duration-500">
+          <!-- Populated via JS -->
+        </blockquote>
+        <div class="mt-8 space-y-1">
+          <div id="testimonialAuthor" class="text-xs uppercase tracking-[0.26em] text-accent font-medium"></div>
+          <div id="testimonialRole" class="text-[11px] text-muted tracking-wider"></div>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <div class="mt-10 flex items-center justify-center gap-6">
+        <button id="prevTestimonialBtn" class="w-10 h-10 rounded-full border border-hairline hover:border-accent text-muted hover:text-accent flex items-center justify-center transition-colors" aria-label="Previous Testimonial">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <div id="testimonialDots" class="flex items-center gap-2.5">
+          <!-- Dots injected via JS -->
+        </div>
+
+        <button id="nextTestimonialBtn" class="w-10 h-10 rounded-full border border-hairline hover:border-accent text-muted hover:text-accent flex items-center justify-center transition-colors" aria-label="Next Testimonial">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. EDITORIAL MOODBOARD STRIP & LUXURY FOOTER ==================== -->
+  <footer class="pt-20 pb-12 bg-bg">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <!-- 5-Column Moody Instagram / Moodboard Strip -->
+      <div class="mb-20 reveal">
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-[10px] uppercase tracking-[0.28em] text-muted">On The Journal &amp; Moodboard</span>
+          <a href="#top" class="text-[10px] uppercase tracking-[0.25em] text-accent hover:text-ink transition-colors">@maisonvera.studio</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div class="group relative aspect-square overflow-hidden bg-surface border border-hairline">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80" alt="Moodboard 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'" />
+            <div class="absolute inset-0 bg-bg/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+              <span class="font-serif italic text-sm text-ink">Architectural Stillness</span>
+            </div>
+          </div>
+          <div class="group relative aspect-square overflow-hidden bg-surface border border-hairline">
+            <img src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=500&q=80" alt="Moodboard 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'" />
+            <div class="absolute inset-0 bg-bg/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+              <span class="font-serif italic text-sm text-ink">Tactile Editorial Print</span>
+            </div>
+          </div>
+          <div class="group relative aspect-square overflow-hidden bg-surface border border-hairline">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=500&q=80" alt="Moodboard 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'" />
+            <div class="absolute inset-0 bg-bg/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+              <span class="font-serif italic text-sm text-ink">Quiet Operations</span>
+            </div>
+          </div>
+          <div class="group relative aspect-square overflow-hidden bg-surface border border-hairline">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=500&q=80" alt="Moodboard 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'" />
+            <div class="absolute inset-0 bg-bg/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+              <span class="font-serif italic text-sm text-ink">Warm Shadow Palettes</span>
+            </div>
+          </div>
+          <div class="hidden lg:block group relative aspect-square overflow-hidden bg-surface border border-hairline">
+            <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=500&q=80" alt="Moodboard 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.style.display='none'" />
+            <div class="absolute inset-0 bg-bg/65 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+              <span class="font-serif italic text-sm text-ink">Curated Objects</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter / Luxury Guide Signup Bar -->
+      <div class="border border-hairline bg-surface/70 p-8 sm:p-12 mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+        <div class="lg:col-span-6 space-y-2">
+          <span class="text-[10px] uppercase tracking-[0.28em] text-accent">Complimentary Editorial Guide</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-light text-ink">The Luxury Client Experience Guide</h3>
+          <p class="text-xs sm:text-sm text-muted">Elevate your onboarding, brand touchpoints, and high-ticket conversion rituals.</p>
+        </div>
+        <form id="newsletterForm" class="lg:col-span-6 flex flex-col sm:flex-row gap-3">
+          <input
+            id="newsletterEmail"
+            type="email"
+            required
+            placeholder="Enter your email address"
+            class="flex-1 bg-bg border border-hairline focus:border-accent px-5 py-3.5 text-xs text-ink placeholder-muted focus:outline-none transition-colors"
+          />
+          <button type="submit" class="px-7 py-3.5 bg-accent text-bg hover:bg-ink text-[11px] uppercase tracking-[0.24em] font-semibold transition-colors whitespace-nowrap">
+            Send The Guide
+          </button>
+        </form>
+      </div>
+
+      <!-- Structured Footer Columns -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-hairline">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="font-serif text-3xl tracking-[0.2em] uppercase text-ink">MAISON VÉRA</div>
+          <p class="text-xs text-muted max-w-sm leading-relaxed">
+            An independent luxury creative agency and executive operations atelier crafting bold Showit websites and seamless client experiences worldwide.
+          </p>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <div class="text-[10px] uppercase tracking-[0.25em] text-accent">Navigation</div>
+          <ul class="space-y-2 text-xs text-muted">
+            <li><a href="#about" class="hover:text-ink transition-colors">About</a></li>
+            <li><a href="#services" class="hover:text-ink transition-colors">Services</a></li>
+            <li><a href="#portfolio" class="hover:text-ink transition-colors">Portfolio</a></li>
+            <li><a href="#investment" class="hover:text-ink transition-colors">Investment</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <div class="text-[10px] uppercase tracking-[0.25em] text-accent">Direct Inquiries</div>
+          <ul class="space-y-2 text-xs text-muted">
+            <li>atelier@maisonvera.co</li>
+            <li>Paris • New York • Remote</li>
+            <li>Mon – Thu, 9am – 5pm EST</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 flex flex-col sm:items-end justify-between">
+          <a href="#top" class="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.25em] text-muted hover:text-accent transition-colors group">
+            <span>Back to Top</span>
+            <span class="w-8 h-8 rounded-full border border-hairline group-hover:border-accent flex items-center justify-center transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-muted">
+        <span>© 2026 Maison Véra. All rights reserved.</span>
+        <span class="tracking-widest uppercase text-[10px]">Showit Luxury Template Edition</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CASE STUDY MODAL ==================== -->
+  <div id="caseStudyModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-3xl max-h-[90vh] bg-surface border border-hairline overflow-y-auto relative shadow-2xl">
+      <button id="closeCaseStudyBtn" class="sticky top-4 float-right mr-4 z-10 w-10 h-10 rounded-full bg-bg/85 border border-hairline hover:border-accent text-ink flex items-center justify-center transition-colors" aria-label="Close Case Study">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div id="caseStudyContent" class="clear-both">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 11. WORKING LUXURY INQUIRY / BOOKING MODAL ==================== -->
+  <div id="inquiryModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-2xl max-h-[92vh] bg-surface border border-hairline overflow-y-auto p-7 sm:p-10 relative shadow-2xl">
+      <button id="closeInquiryBtn" class="absolute top-6 right-6 w-9 h-9 rounded-full border border-hairline hover:border-accent text-muted hover:text-ink flex items-center justify-center transition-colors" aria-label="Close Inquiry Form">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <!-- Inquiry Form View -->
+      <div id="inquiryFormWrap">
+        <span class="text-[10px] uppercase tracking-[0.3em] text-accent block mb-2">Private Atelier Inquiry</span>
+        <h3 class="font-serif text-3xl sm:text-4xl font-light text-ink mb-2">Begin Your <em class="italic text-accent">Transformation</em></h3>
+        <p class="text-xs text-muted mb-8">Share a few details about your brand or executive needs. We respond within 24 business hours.</p>
+
+        <form id="inquiryForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-2">Full Name *</label>
+              <input id="inqName" type="text" required placeholder="Camille Laurent" class="w-full bg-bg border border-hairline focus:border-accent px-4 py-3 text-xs text-ink placeholder-muted/50 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-2">Email Address *</label>
+              <input id="inqEmail" type="email" required placeholder="camille@brand.com" class="w-full bg-bg border border-hairline focus:border-accent px-4 py-3 text-xs text-ink placeholder-muted/50 focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-2">Website or Instagram Handle</label>
+              <input id="inqHandle" type="text" placeholder="@yourbrand" class="w-full bg-bg border border-hairline focus:border-accent px-4 py-3 text-xs text-ink placeholder-muted/50 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-2">Desired Package / Service *</label>
+              <select id="inqPackage" required class="w-full bg-bg border border-hairline focus:border-accent px-4 py-3 text-xs text-ink focus:outline-none">
+                <!-- Populated dynamically based on Niche Mode -->
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-2">Estimated Investment Range</label>
+            <select id="inqBudget" class="w-full bg-bg border border-hairline focus:border-accent px-4 py-3 text-xs text-ink focus:outline-none">
+              <option value="$2,500 – $5,000">$2,500 – $5,000</option>
+              <option value="$5,000 – $10,000" selected>$5,000 – $10,000</option>
+              <option value="$10,000 – $20,000+">$10,000 – $20,000+</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-[0.22em] text-muted mb-2">Project Vision &amp; Timeline *</label>
+            <textarea id="inqVision" rows="3" required placeholder="Tell us about your goals, launch window, and what feels most urgent..." class="w-full bg-bg border border-hairline focus:border-accent px-4 py-3 text-xs text-ink placeholder-muted/50 focus:outline-none resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 bg-accent text-bg hover:bg-ink text-[11px] uppercase tracking-[0.26em] font-semibold transition-colors">
+            Submit Private Inquiry
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="inquirySuccessWrap" class="hidden py-10 text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-full border border-accent flex items-center justify-center text-accent">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <span class="text-[10px] uppercase tracking-[0.3em] text-accent block">Inquiry Received</span>
+        <h3 class="font-serif text-4xl font-light text-ink">Thank You, <span id="confirmName" class="italic text-accent"></span>.</h3>
+        <p class="text-xs sm:text-sm text-muted max-w-md mx-auto leading-relaxed">
+          Your inquiry for <strong id="confirmPackage" class="text-ink font-medium"></strong> has been received by our studio director. Expect a curated response and private booking link within 24 hours.
+        </p>
+        <button id="resetInquiryBtn" class="mt-4 px-7 py-3 border border-hairline hover:border-accent text-[11px] uppercase tracking-[0.24em] text-ink transition-colors">
+          Return to Maison Véra
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING TEMPLATE PREVIEW BAR (NICHE & PALETTE SWITCHER) ==================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
+    <!-- Collapsible Preview Panel -->
+    <div id="previewDrawer" class="hidden w-72 bg-surface/95 backdrop-blur-xl border border-accent/40 p-4 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-hairline pb-2.5">
+        <span class="text-[10px] uppercase tracking-[0.25em] text-accent font-semibold">Showit Template Studio</span>
+        <button id="closePreviewDrawerBtn" class="text-muted hover:text-ink text-xs" aria-label="Collapse Preview Controls">✕</button>
+      </div>
+
+      <!-- 1. Niche Mode Switcher -->
+      <div>
+        <span class="block text-[9px] uppercase tracking-[0.22em] text-muted mb-2">1. Template Niche Mode</span>
+        <div class="grid grid-cols-2 gap-1.5 bg-bg p-1 border border-hairline">
+          <button data-niche="agency" class="niche-btn py-2 text-[10px] uppercase tracking-[0.16em] font-medium transition-colors bg-accent text-bg">
+            Creative Agency
+          </button>
+          <button data-niche="va" class="niche-btn py-2 text-[10px] uppercase tracking-[0.16em] font-medium transition-colors text-muted hover:text-ink">
+            Executive VA
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Moody Palette Switcher -->
+      <div>
+        <span class="block text-[9px] uppercase tracking-[0.22em] text-muted mb-2">2. Moody Luxury Palette</span>
+        <div class="space-y-1.5">
+          <button data-palette-btn="obsidian" class="palette-btn w-full flex items-center justify-between px-3 py-2 border border-accent bg-bg text-left transition-colors">
+            <span class="text-[11px] text-ink">Obsidian &amp; Champagne</span>
+            <span class="flex items-center gap-1">
+              <span class="w-3 h-3 rounded-full bg-[#0D0C0B] border border-white/25"></span>
+              <span class="w-3 h-3 rounded-full bg-[#C8A97E]"></span>
+            </span>
+          </button>
+          <button data-palette-btn="espresso" class="palette-btn w-full flex items-center justify-between px-3 py-2 border border-hairline bg-bg text-left hover:border-accent/60 transition-colors">
+            <span class="text-[11px] text-ink">Espresso &amp; Silk</span>
+            <span class="flex items-center gap-1">
+              <span class="w-3 h-3 rounded-full bg-[#1A1310] border border-white/25"></span>
+              <span class="w-3 h-3 rounded-full bg-[#D4B48C]"></span>
+            </span>
+          </button>
+          <button data-palette-btn="noir-sage" class="palette-btn w-full flex items-center justify-between px-3 py-2 border border-hairline bg-bg text-left hover:border-accent/60 transition-colors">
+            <span class="text-[11px] text-ink">Noir &amp; Sage</span>
+            <span class="flex items-center gap-1">
+              <span class="w-3 h-3 rounded-full bg-[#0F1412] border border-white/25"></span>
+              <span class="w-3 h-3 rounded-full bg-[#B3BFA8]"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Discreet Floating Toggle Pill -->
+    <button id="togglePreviewDrawerBtn" class="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-surface/95 backdrop-blur-md border border-accent/50 hover:border-accent text-ink shadow-2xl transition-all group">
+      <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+      <span class="text-[10px] uppercase tracking-[0.22em] font-medium">Customize Preview</span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 bg-accent text-bg text-[11px] uppercase tracking-[0.22em] font-semibold shadow-2xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    Guide sent to your inbox
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * Dual-Niche Editorial Content Dictionary (Creative Agency vs Executive VA / OBM)
+     */
+    const CONTENT = {
+      agency: {
+        tagline: 'Creative Direction & Brand Atelier',
+        heroEyebrow: 'Bespoke Creative Atelier — Est. 2021',
+        heroHeadline: 'Editorial Brands Crafted for <em class="italic text-accent font-light">Iconic</em> Presence.',
+        heroSubheadline: 'We partner with discerning founders, luxury hospitality houses, and visionary creatives to architect moody digital flagships, high-converting Showit experiences, and timeless brand worlds.',
+        heroFrameCaption: 'Atelier Vol. IV',
+        marquee: ['Brand Identity', 'Showit Web Design', 'Creative Direction', 'Editorial Copywriting', 'Digital Flagships', 'Launch Campaigns'],
+        aboutStatNum: '98%',
+        aboutStatLabel: 'Client Retention & Referral Rate',
+        aboutHeading: 'Where Quiet Luxury Meets <em class="italic text-accent">Decisive</em> Execution.',
+        aboutBody1: 'Founded on the belief that extraordinary brands should never feel hurried or generic, Maison Véra operates as an intimate creative partner. We strip away digital noise to reveal a visual identity that commands authority from the very first scroll.',
+        aboutBody2: 'Every engagement is intentionally limited—allowing us to immerse deeply in your positioning, craft custom editorial typography, and deliver a Showit presence that converts high-ticket inquiries effortlessly.',
+        metrics: [
+          { num: '64+', label: 'Luxury Launches' },
+          { num: '3.4x', label: 'Avg. Inquiry Lift' },
+          { num: '12', label: 'Global Press Features' }
+        ],
+        services: [
+          {
+            num: '01',
+            title: 'Brand Identity & Art Direction',
+            subtitle: 'Complete visual worlds built for longevity',
+            image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',
+            desc: 'From bespoke typography systems and tactile packaging to moody photographic direction, we craft cohesive identities that position you in the top 1% of your market.',
+            deliverables: ['Primary & Submark Suite', 'Editorial Typography System', 'Bespoke Color Architecture', '40-Page Brand Bible']
+          },
+          {
+            num: '02',
+            title: 'Custom Showit Web Design',
+            subtitle: 'Bespoke, mobile-first editorial flagships',
+            image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80',
+            desc: 'Layered Showit canvases engineered for effortless editing and high-converting storytelling. Designed with cinematic pacing, micro-interactions, and luxury responsiveness.',
+            deliverables: ['Custom Showit Architecture', 'Mobile Editorial Optimization', 'SEO & Launch Calibration', 'Private Video Handover']
+          },
+          {
+            num: '03',
+            title: 'Editorial Copy & Positioning',
+            subtitle: 'Persuasive voice for high-ticket offers',
+            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
+            desc: 'Words that carry weight without shouting. We distill your founder story and offer suite into crisp, magnetic copy that attracts aligned, ready-to-invest clients.',
+            deliverables: ['Brand Voice Guidelines', 'Full Website Copywriting', 'Signature Offer Messaging', 'Inquiry Funnel Emails']
+          },
+          {
+            num: '04',
+            title: 'Ongoing Creative Retainer',
+            subtitle: 'Your dedicated on-call design director',
+            image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80',
+            desc: 'Maintain visual excellence every single month with priority access to our studio for seasonal campaigns, pitch decks, landing pages, and art direction.',
+            deliverables: ['Monthly Campaign Assets', 'Sales & Launch Pages', 'Editorial Social Templates', 'Priority 48h Turnaround']
+          }
+        ],
+        portfolio: [
+          {
+            title: 'Atelier Solène',
+            category: 'Brand Identity • Showit Flagship',
+            year: '2026',
+            image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',
+            tall: true,
+            brief: 'A Parisian interior architecture studio sought a moody, gallery-like digital home capable of attracting $250k+ residential commissions.',
+            scope: 'Full Rebrand, Editorial Copywriting & Custom Showit Build',
+            timeline: '6 Weeks',
+            results: '+210% qualified architectural inquiries within 60 days of launch.'
+          },
+          {
+            title: 'Maison Oura Botanicals',
+            category: 'Art Direction • Digital Experience',
+            year: '2025',
+            image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',
+            tall: false,
+            brief: 'Luxury botanical skincare house launching its flagship collection across Europe and North America.',
+            scope: 'Packaging Direction, Campaign Styling & Web Experience',
+            timeline: '8 Weeks',
+            results: 'Sold out initial 4,000-unit founder run in 11 days.'
+          },
+          {
+            title: 'Vespera Private Retreats',
+            category: 'Hospitality Branding • Showit',
+            year: '2025',
+            image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=80',
+            tall: false,
+            brief: 'Invitation-only wellness sanctuaries in Mallorca and Kyoto requiring a serene, high-trust booking presence.',
+            scope: 'Visual Identity, Editorial Photography Guide & Showit Site',
+            timeline: '5 Weeks',
+            results: '100% Q1–Q3 retreat occupancy booked directly via site.'
+          },
+          {
+            title: 'Noir & Co. Fine Jewelry',
+            category: 'Creative Direction • Editorial',
+            year: '2026',
+            image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=80',
+            tall: true,
+            brief: 'Modern heirloom jeweler transitioning from wholesale boutiques to high-margin direct-to-collector sales.',
+            scope: 'Brand Architecture, Lookbook Design & Bespoke Storefront',
+            timeline: '7 Weeks',
+            results: 'Average order value rose from $1,400 to $3,850.'
+          }
+        ],
+        packages: [
+          {
+            name: 'The Editorial Refresh',
+            tag: 'For Established Brands',
+            price: '$4,800',
+            cadence: 'Starting Investment • 3 Weeks',
+            featured: false,
+            features: ['Brand Audit & Refined Visual System', '5-Page Custom Showit Website', 'Mobile Editorial Calibration', 'On-Page SEO Foundation', 'Private Launch Training']
+          },
+          {
+            name: 'The Signature Atelier',
+            tag: 'Most Requested',
+            price: '$8,500',
+            cadence: 'Starting Investment • 6 Weeks',
+            featured: true,
+            features: ['Complete Brand Identity & Brand Bible', '10-Page Bespoke Showit Flagship', 'Full Editorial Website Copywriting', 'Custom Print & Social Collateral', '30 Days Post-Launch White-Glove Support']
+          },
+          {
+            name: 'Creative Director Retainer',
+            tag: 'Ongoing Partnership',
+            price: '$3,200',
+            cadence: 'Per Month • 3-Month Minimum',
+            featured: false,
+            features: ['Dedicated Senior Art Director', 'Monthly Launch & Campaign Design', 'Unlimited Showit Page Updates', 'Quarterly Brand Elevation Strategy', 'Priority Slack & 48h Turnaround']
+          }
+        ],
+        testimonials: [
+          {
+            quote: 'Maison Véra translated our unspoken aesthetic into a digital flagship that feels like walking into our Paris gallery. Within a month, our average project size doubled.',
+            author: 'Camille Laurent',
+            role: 'Principal Architect, Atelier Solène'
+          },
+          {
+            quote: 'Rarely do you find a studio with both razor-sharp commercial strategy and true editorial restraint. Our Showit site is effortlessly ours to update and converts like a dream.',
+            author: 'Elena Rostova',
+            role: 'Founder, Vespera Retreats'
+          },
+          {
+            quote: 'Every touchpoint felt calm, luxurious, and deeply intentional. It was the single highest-ROI brand investment we have made in five years.',
+            author: 'Julian Mercer',
+            role: 'Creative Director, Noir & Co.'
+          }
+        ]
+      },
+
+      va: {
+        tagline: 'Executive Virtual Assistance & Boutique OBM',
+        heroEyebrow: 'Boutique Operations Studio — Est. 2021',
+        heroHeadline: 'Calm, Invisible <em class="italic text-accent font-light">Precision</em> Behind Iconic Founders.',
+        heroSubheadline: 'We serve seven-figure CEOs, creative directors, and boutique agencies with white-glove executive assistance, inbox & calendar architecture, and seamless backend operations.',
+        heroFrameCaption: 'Executive Desk Vol. IV',
+        marquee: ['Executive Assistance', 'Online Business Management', 'Inbox & Calendar Architecture', 'Client Concierge', 'Notion & Dubsado Systems', 'Launch Operations'],
+        aboutStatNum: '18h+',
+        aboutStatLabel: 'Average Weekly Founder Hours Reclaimed',
+        aboutHeading: 'Reclaim Your Focus With <em class="italic text-accent">White-Glove</em> Operations.',
+        aboutBody1: 'Scaling a luxury brand should never come at the expense of your peace of mind. Maison Véra steps seamlessly into your business as a discreet right hand—protecting your calendar, elevating client touchpoints, and turning operational chaos into quiet order.',
+        aboutBody2: 'We work with a deliberately capped roster of founders so your inbox, VIP clients, and team workflows receive proactive, executive-level stewardship every single day.',
+        metrics: [
+          { num: '40+', label: 'Founders Supported' },
+          { num: '18h+', label: 'Reclaimed Weekly' },
+          { num: '100%', label: 'Discreet & Proactive' }
+        ],
+        services: [
+          {
+            num: '01',
+            title: 'Executive Inbox & Calendar',
+            subtitle: 'Zero-friction daily gatekeeping & concierge',
+            image: 'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80',
+            desc: 'We curate your daily schedule, protect deep-work blocks, manage VIP correspondence in your exact brand voice, and coordinate global travel with quiet precision.',
+            deliverables: ['Daily Inbox Zero Triage', 'Strategic Calendar Blocking', 'VIP Client Concierge', 'Travel & Event Logistics']
+          },
+          {
+            num: '02',
+            title: 'Online Business Management',
+            subtitle: 'End-to-end backend leadership & team flow',
+            image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80',
+            desc: 'Step out of the weeds and back into your CEO seat. We oversee project timelines, manage contractors, track KPIs, and keep every launch running effortlessly on schedule.',
+            deliverables: ['Team & Contractor Oversight', 'Launch Project Management', 'Weekly Executive Briefings', 'SOP & Playbook Creation']
+          },
+          {
+            num: '03',
+            title: 'Luxury Client Experience & CRM',
+            subtitle: 'Elevated Dubsado, HoneyBook & Notion setups',
+            image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80',
+            desc: 'Transform your onboarding and offboarding into a five-star ritual. We architect bespoke CRM automations, client portals, and gifting workflows that delight high-ticket clients.',
+            deliverables: ['Dubsado / HoneyBook Build', 'Bespoke Notion Workspaces', 'Automated Onboarding Flows', 'Client Gifting Concierge']
+          },
+          {
+            num: '04',
+            title: 'Content & Launch Coordination',
+            subtitle: 'Consistent visibility without the overwhelm',
+            image: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=80',
+            desc: 'From scheduling editorial newsletters and podcasts to coordinating press kits and launch calendars, we ensure your brand shows up with polished consistency.',
+            deliverables: ['Newsletter & Blog Formatting', 'Podcast & PR Coordination', 'Editorial Calendar Management', 'Affiliate & Partner Outreach']
+          }
+        ],
+        portfolio: [
+          {
+            title: 'Sovereign Interior Studio',
+            category: 'Executive VA • Client Concierge',
+            year: '2026',
+            image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80',
+            tall: true,
+            brief: 'A busy principal designer was spending 22 hours weekly on vendor follow-ups, client emails, and scheduling.',
+            scope: 'Dedicated Executive VA Retainer & Notion Studio Hub',
+            timeline: 'Ongoing (14 Months)',
+            results: 'Reclaimed 19 hours/week and increased annual studio revenue by $320k.'
+          },
+          {
+            title: 'The Founder Collective',
+            category: 'OBM • Launch Operations',
+            year: '2025',
+            image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
+            tall: false,
+            brief: 'High-ticket mastermind needing seamless backend management for a 60-member luxury retreat and quarterly launches.',
+            scope: 'Launch Project Management, CRM Automation & Member Concierge',
+            timeline: '6 Months',
+            results: 'Executed a $480k launch with zero missed deadlines and 99% member satisfaction.'
+          },
+          {
+            title: 'Lumina Brand House',
+            category: 'CRM Architecture • SOPs',
+            year: '2025',
+            image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80',
+            tall: false,
+            brief: 'Boutique agency needed a repeatable onboarding experience to scale from 4 to 12 concurrent retainer clients.',
+            scope: 'Full Dubsado Overhaul, ClickUp Workflows & SOP Library',
+            timeline: '4 Weeks',
+            results: 'Cut client onboarding time by 75% while elevating brand perception.'
+          },
+          {
+            title: 'Claire Vance Advisory',
+            category: 'Executive Stewardship',
+            year: '2026',
+            image: 'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=80',
+            tall: true,
+            brief: 'Keynote speaker and executive coach required discreet calendar protection, press coordination, and travel logistics.',
+            scope: 'Full-Time Equivalent Executive Support & PR Desk',
+            timeline: 'Ongoing (11 Months)',
+            results: 'Booked 14 international speaking engagements with seamless logistics.'
+          }
+        ],
+        packages: [
+          {
+            name: 'The Executive Desk',
+            tag: '20 Hours / Month',
+            price: '$2,200',
+            cadence: 'Per Month • Dedicated Partner',
+            featured: false,
+            features: ['Daily Inbox & Calendar Stewardship', 'VIP Client Inquiry Management', 'Travel & Appointment Logistics', 'Weekly Executive Status Brief', 'Same-Day Slack Communication']
+          },
+          {
+            name: 'The Boutique OBM',
+            tag: 'Most Requested',
+            price: '$4,200',
+            cadence: 'Per Month • Full Operations',
+            featured: true,
+            features: ['Everything in The Executive Desk', 'Team & Contractor Management', 'Launch & Project Roadmapping', 'CRM, Notion & SOP Architecture', 'Bi-Weekly CEO Strategy Syncs']
+          },
+          {
+            name: 'Systems & VIP Intensive',
+            tag: 'One-Time Setup',
+            price: '$3,500',
+            cadence: '2-Week Sprint • Done-For-You',
+            featured: false,
+            features: ['Complete Operations Audit', 'Custom Dubsado / Notion Buildout', 'Luxury Onboarding Workflow', '15 Core Brand SOP Playbooks', 'Team Training & 14-Day Support']
+          }
+        ],
+        testimonials: [
+          {
+            quote: 'Bringing Maison Véra into my business felt like exhaling for the first time in three years. My inbox is spotless, my clients feel adored, and I finally have space to create.',
+            author: 'Claire Vance',
+            role: 'Executive Coach & Keynote Speaker'
+          },
+          {
+            quote: 'Their discretion and anticipation of my needs are unmatched. They do not just check off tasks—they think two steps ahead like a true Chief of Staff.',
+            author: 'Sienna Brooks',
+            role: 'Founder, Sovereign Interior Studio'
+          },
+          {
+            quote: 'Our Dubsado and Notion architecture went from scattered spreadsheets to a five-star client portal in two weeks flat.',
+            author: 'Margaux Delacroix',
+            role: 'Managing Partner, Lumina Brand House'
+          }
+        ]
+      }
+    };
+
+    /**
+     * Application State
+     */
+    const state = {
+      niche: 'agency', // 'agency' | 'va'
+      palette: 'obsidian', // 'obsidian' | 'espresso' | 'noir-sage'
+      activeServiceIdx: 0,
+      testimonialIdx: 0
+    };
+
+    /**
+     * Render All Dynamic Niche Sections
+     */
+    function renderNicheContent() {
+      const data = CONTENT[state.niche];
+
+      // Header & Hero
+      document.getElementById('navTagline').textContent = data.tagline;
+      document.getElementById('heroEyebrow').textContent = data.heroEyebrow;
+      document.getElementById('heroHeadline').innerHTML = data.heroHeadline;
+      document.getElementById('heroSubheadline').textContent = data.heroSubheadline;
+      document.getElementById('heroFrameCaption').textContent = data.heroFrameCaption;
+
+      // Marquee (duplicated for seamless infinite loop)
+      const marqueeItems = [...data.marquee, ...data.marquee, ...data.marquee]
+        .map(item => `<span class="flex items-center gap-12"><span>${item}</span><span class="w-1.5 h-1.5 rounded-full bg-accent/70"></span></span>`)
+        .join('');
+      document.getElementById('marqueeTrack').innerHTML = marqueeItems;
+
+      // About Section
+      document.getElementById('aboutFloatingStatNum').textContent = data.aboutStatNum;
+      document.getElementById('aboutFloatingStatLabel').textContent = data.aboutStatLabel;
+      document.getElementById('aboutHeading').innerHTML = data.aboutHeading;
+      document.getElementById('aboutBody1').textContent = data.aboutBody1;
+      document.getElementById('aboutBody2').textContent = data.aboutBody2;
+
+      document.getElementById('aboutMetrics').innerHTML = data.metrics.map(m => `
+        <div>
+          <div class="font-serif text-3xl sm:text-4xl font-light text-accent">${m.num}</div>
+          <div class="text-[10px] uppercase tracking-[0.2em] text-muted mt-1">${m.label}</div>
+        </div>
+      `).join('');
+
+      // Services Section
+      state.activeServiceIdx = 0;
+      renderServicesList();
+      updateServicePreview(0);
+
+      // Portfolio Section
+      renderPortfolio();
+
+      // Packages Section
+      renderPackages();
+
+      // Testimonials Section
+      state.testimonialIdx = 0;
+      renderTestimonial();
+
+      // Update Inquiry Modal Package Select Options
+      populateInquiryPackages();
+    }
+
+    /**
+     * Interactive Services List & Preview
+     */
+    function renderServicesList() {
+      const services = CONTENT[state.niche].services;
+      const container = document.getElementById('servicesList');
+
+      container.innerHTML = services.map((s, idx) => `
+        <button
+          data-service-idx="${idx}"
+          class="service-row w-full text-left py-7 px-2 sm:px-4 flex items-center justify-between gap-4 group transition-colors ${idx === state.activeServiceIdx ? 'bg-accentSoft/60' : 'hover:bg-surfaceAlt/50'}"
+        >
+          <div class="flex items-baseline gap-5 sm:gap-7">
+            <span class="font-serif italic text-xl sm:text-2xl ${idx === state.activeServiceIdx ? 'text-accent' : 'text-muted group-hover:text-accent'} transition-colors">${s.num}</span>
+            <div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-light ${idx === state.activeServiceIdx ? 'text-ink' : 'text-ink/80 group-hover:text-ink'} transition-colors">${s.title}</h3>
+              <p class="text-xs text-muted mt-1">${s.subtitle}</p>
+            </div>
+          </div>
+          <span class="w-9 h-9 rounded-full border ${idx === state.activeServiceIdx ? 'border-accent text-accent' : 'border-hairline text-muted group-hover:border-accent group-hover:text-accent'} flex items-center justify-center shrink-0 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.service-row').forEach(btn => {
+        const idx = parseInt(btn.dataset.serviceIdx, 10);
+        btn.addEventListener('mouseenter', () => selectService(idx));
+        btn.addEventListener('click', () => selectService(idx));
+      });
+    }
+
+    function selectService(idx) {
+      if (state.activeServiceIdx === idx) return;
+      state.activeServiceIdx = idx;
+      renderServicesList();
+      updateServicePreview(idx);
+    }
+
+    function updateServicePreview(idx) {
+      const s = CONTENT[state.niche].services[idx];
+      const img = document.getElementById('servicePreviewImg');
+      const body = document.getElementById('servicePreviewBody');
+
+      img.style.opacity = '0.35';
+      body.style.opacity = '0.4';
+
+      setTimeout(() => {
+        img.src = s.image;
+        img.style.display = 'block';
+        document.getElementById('servicePreviewTag').textContent = `${s.num} / ${s.title}`;
+        document.getElementById('servicePreviewDesc').textContent = s.desc;
+        document.getElementById('servicePreviewDeliverables').innerHTML = s.deliverables.map(d => `
+          <li class="flex items-center gap-2">
+            <span class="w-1 h-1 rounded-full bg-accent shrink-0"></span>
+            <span>${d}</span>
+          </li>
+        `).join('');
+
+        img.style.opacity = '1';
+        body.style.opacity = '1';
+      }, 140);
+    }
+
+    /**
+     * Render Asymmetrical Portfolio Grid
+     */
+    function renderPortfolio() {
+      const items = CONTENT[state.niche].portfolio;
+      const grid = document.getElementById('portfolioGrid');
+
+      grid.innerHTML = items.map((item, idx) => {
+        // Stagger right-column cards downward on desktop for editorial Showit masonry rhythm
+        const staggerClass = idx % 2 === 1 ? 'md:mt-16' : '';
+        const aspectClass = item.tall ? 'aspect-[4/5]' : 'aspect-[4/3]';
+
+        return `
+          <article data-case-idx="${idx}" class="case-card group cursor-pointer ${staggerClass}">
+            <div class="relative ${aspectClass} w-full overflow-hidden border border-hairline bg-surface mb-5">
+              <img
+                src="${item.image}"
+                alt="${item.title}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                onerror="this.style.display='none'"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-bg/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                <span class="px-6 py-2.5 bg-bg/90 border border-accent text-accent text-[10px] uppercase tracking-[0.26em]">
+                  View Case Study
+                </span>
+              </div>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 border-b border-hairline pb-4">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.24em] text-accent block mb-1">${item.category}</span>
+                <h3 class="font-serif text-3xl font-light text-ink group-hover:text-accent transition-colors">${item.title}</h3>
+              </div>
+              <span class="text-xs font-serif italic text-muted">${item.year}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.case-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const idx = parseInt(card.dataset.caseIdx, 10);
+          openCaseStudyModal(items[idx]);
+        });
+      });
+    }
+
+    /**
+     * Open Case Study Modal
+     */
+    function openCaseStudyModal(project) {
+      const modal = document.getElementById('caseStudyModal');
+      const content = document.getElementById('caseStudyContent');
+
+      content.innerHTML = `
+        <div class="aspect-[16/9] w-full overflow-hidden bg-surfaceAlt border-b border-hairline">
+          <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover" onerror="this.style.display='none'" />
+        </div>
+        <div class="p-7 sm:p-10 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-accent">${project.category}</span>
+            <span class="text-xs font-serif italic text-muted">${project.year} • ${project.timeline}</span>
+          </div>
+          <h3 class="font-serif text-4xl sm:text-5xl font-light text-ink">${project.title}</h3>
+          <p class="text-sm text-muted leading-relaxed">${project.brief}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-hairline">
+            <div class="bg-bg p-5 border border-hairline">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-accent block mb-2">Scope &amp; Deliverables</span>
+              <p class="text-xs text-ink/90 leading-relaxed">${project.scope}</p>
+            </div>
+            <div class="bg-bg p-5 border border-accent/40">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-accent block mb-2">Measurable Outcome</span>
+              <p class="text-xs text-ink/90 leading-relaxed">${project.results}</p>
+            </div>
+          </div>
+
+          <div class="pt-4 flex justify-end">
+            <button id="caseInquireBtn" class="px-7 py-3.5 bg-accent text-bg hover:bg-ink text-[11px] uppercase tracking-[0.24em] font-semibold transition-colors">
+              Inquire For Similar Results
+            </button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      document.getElementById('caseInquireBtn').addEventListener('click', () => {
+        closeCaseStudyModal();
+        openInquiryModal();
+      });
+    }
+
+    function closeCaseStudyModal() {
+      const modal = document.getElementById('caseStudyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Render Investment / Retainer Packages
+     */
+    function renderPackages() {
+      const pkgs = CONTENT[state.niche].packages;
+      const grid = document.getElementById('packagesGrid');
+
+      grid.innerHTML = pkgs.map(pkg => `
+        <div class="flex flex-col justify-between p-8 sm:p-10 border transition-all duration-300 ${
+          pkg.featured
+            ? 'bg-bg border-accent shadow-2xl relative lg:-translate-y-3'
+            : 'bg-bg/60 border-hairline hover:border-accent/50'
+        }">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <span class="text-[10px] uppercase tracking-[0.26em] ${pkg.featured ? 'text-accent font-semibold' : 'text-muted'}">${pkg.tag}</span>
+              ${pkg.featured ? '<span class="w-2 h-2 rounded-full bg-accent"></span>' : ''}
+            </div>
+
+            <h3 class="font-serif text-3xl font-light text-ink mb-2">${pkg.name}</h3>
+            <div class="font-serif text-4xl sm:text-5xl font-light text-accent mt-4">${pkg.price}</div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-muted mt-1 pb-6 border-b border-hairline">${pkg.cadence}</div>
+
+            <ul class="space-y-3.5 my-7 text-xs sm:text-sm text-ink/85">
+              ${pkg.features.map(f => `
+                <li class="flex items-start gap-3">
+                  <span class="text-accent mt-0.5">✦</span>
+                  <span>${f}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <button
+            data-reserve-pkg="${pkg.name}"
+            class="w-full py-4 text-[11px] uppercase tracking-[0.24em] font-semibold transition-all duration-300 ${
+              pkg.featured
+                ? 'bg-accent text-bg hover:bg-ink'
+                : 'border border-hairline text-ink hover:border-accent hover:text-accent'
+            }"
+          >
+            Reserve Package
+          </button>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('[data-reserve-pkg]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openInquiryModal(btn.dataset.reservePkg);
+        });
+      });
+    }
+
+    /**
+     * Testimonials Carousel
+     */
+    function renderTestimonial() {
+      const list = CONTENT[state.niche].testimonials;
+      const item = list[state.testimonialIdx];
+
+      const qEl = document.getElementById('testimonialQuote');
+      qEl.style.opacity = '0';
+
+      setTimeout(() => {
+        qEl.textContent = item.quote;
+        document.getElementById('testimonialAuthor').textContent = item.author;
+        document.getElementById('testimonialRole').textContent = item.role;
+        qEl.style.opacity = '1';
+      }, 150);
+
+      document.getElementById('testimonialDots').innerHTML = list.map((_, idx) => `
+        <button data-dot="${idx}" class="h-1.5 rounded-full transition-all ${idx === state.testimonialIdx ? 'w-7 bg-accent' : 'w-1.5 bg-hairline hover:bg-muted'}" aria-label="Testimonial ${idx + 1}"></button>
+      `).join('');
+
+      document.querySelectorAll('[data-dot]').forEach(dot => {
+        dot.addEventListener('click', () => {
+          state.testimonialIdx = parseInt(dot.dataset.dot, 10);
+          renderTestimonial();
+        });
+      });
+    }
+
+    /**
+     * Inquiry Modal Logic
+     */
+    function populateInquiryPackages() {
+      const select = document.getElementById('inqPackage');
+      const pkgs = CONTENT[state.niche].packages;
+      select.innerHTML = pkgs.map(p => `<option value="${p.name}">${p.name} (${p.price})</option>`).join('') +
+        `<option value="Custom Bespoke Proposal">Custom Bespoke Proposal</option>`;
+    }
+
+    function openInquiryModal(preselectedPackage = '') {
+      const modal = document.getElementById('inquiryModal');
+      document.getElementById('inquiryFormWrap').classList.remove('hidden');
+      document.getElementById('inquirySuccessWrap').classList.add('hidden');
+      if (preselectedPackage) {
+        document.getElementById('inqPackage').value = preselectedPackage;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeInquiryModal() {
+      const modal = document.getElementById('inquiryModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Toast Helper
+     */
+    let toastTimeout;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-3');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-3');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    /**
+     * Event Listeners & Initialization
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderNicheContent();
+
+      // Sticky Navbar Scroll Effect
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+          navbar.classList.add('bg-bg/90', 'backdrop-blur-md', 'border-hairline');
+          navbar.classList.remove('border-transparent');
+        } else {
+          navbar.classList.remove('bg-bg/90', 'backdrop-blur-md', 'border-hairline');
+          navbar.classList.add('border-transparent');
+        }
+      });
+
+      // Scroll Reveal IntersectionObserver
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Mobile Drawer Controls
+      const mobileOverlay = document.getElementById('mobileMenuOverlay');
+      const mobileDrawer = document.getElementById('mobileMenuDrawer');
+      function openMobileMenu() {
+        mobileOverlay.classList.remove('opacity-0', 'pointer-events-none');
+        mobileDrawer.classList.remove('translate-x-full');
+      }
+      function closeMobileMenu() {
+        mobileOverlay.classList.add('opacity-0', 'pointer-events-none');
+        mobileDrawer.classList.add('translate-x-full');
+      }
+      document.getElementById('mobileMenuOpenBtn').addEventListener('click', openMobileMenu);
+      document.getElementById('mobileMenuCloseBtn').addEventListener('click', closeMobileMenu);
+      mobileOverlay.addEventListener('click', (e) => {
+        if (e.target === mobileOverlay) closeMobileMenu();
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      // Open Inquiry Modal Triggers
+      document.querySelectorAll('[data-open-inquiry]').forEach(btn => {
+        btn.addEventListener('click', () => openInquiryModal());
+      });
+      document.getElementById('closeInquiryBtn').addEventListener('click', closeInquiryModal);
+      document.getElementById('inquiryModal').addEventListener('click', (e) => {
+        if (e.target.id === 'inquiryModal') closeInquiryModal();
+      });
+
+      // Inquiry Form Submission
+      document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('inqName').value.trim();
+        const pkg = document.getElementById('inqPackage').value;
+        document.getElementById('confirmName').textContent = name.split(' ')[0];
+        document.getElementById('confirmPackage').textContent = pkg;
+        document.getElementById('inquiryFormWrap').classList.add('hidden');
+        document.getElementById('inquirySuccessWrap').classList.remove('hidden');
+        e.target.reset();
+      });
+
+      document.getElementById('resetInquiryBtn').addEventListener('click', closeInquiryModal);
+
+      // Case Study Modal Close
+      document.getElementById('closeCaseStudyBtn').addEventListener('click', closeCaseStudyModal);
+      document.getElementById('caseStudyModal').addEventListener('click', (e) => {
+        if (e.target.id === 'caseStudyModal') closeCaseStudyModal();
+      });
+
+      // Escape Key closes modals
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeInquiryModal();
+          closeCaseStudyModal();
+          closeMobileMenu();
+        }
+      });
+
+      // Testimonial Arrows
+      document.getElementById('prevTestimonialBtn').addEventListener('click', () => {
+        const len = CONTENT[state.niche].testimonials.length;
+        state.testimonialIdx = (state.testimonialIdx - 1 + len) % len;
+        renderTestimonial();
+      });
+      document.getElementById('nextTestimonialBtn').addEventListener('click', () => {
+        const len = CONTENT[state.niche].testimonials.length;
+        state.testimonialIdx = (state.testimonialIdx + 1) % len;
+        renderTestimonial();
+      });
+
+      // Newsletter Form
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('newsletterEmail').value = '';
+        showToast('The Luxury Client Guide has been sent');
+      });
+
+      // Floating Template Preview Drawer Toggle
+      const previewDrawer = document.getElementById('previewDrawer');
+      document.getElementById('togglePreviewDrawerBtn').addEventListener('click', () => {
+        previewDrawer.classList.toggle('hidden');
+      });
+      document.getElementById('closePreviewDrawerBtn').addEventListener('click', () => {
+        previewDrawer.classList.add('hidden');
+      });
+
+      // Niche Switcher Buttons
+      document.querySelectorAll('.niche-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const niche = btn.dataset.niche;
+          if (state.niche === niche) return;
+          state.niche = niche;
+
+          document.querySelectorAll('.niche-btn').forEach(b => {
+            if (b.dataset.niche === niche) {
+              b.classList.add('bg-accent', 'text-bg');
+              b.classList.remove('text-muted', 'hover:text-ink');
+            } else {
+              b.classList.remove('bg-accent', 'text-bg');
+              b.classList.add('text-muted', 'hover:text-ink');
+            }
+          });
+
+          renderNicheContent();
+          showToast(niche === 'agency' ? 'Switched to Creative Agency Mode' : 'Switched to Executive VA / OBM Mode');
+        });
+      });
+
+      // Moody Palette Switcher Buttons
+      document.querySelectorAll('.palette-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const palette = btn.dataset.paletteBtn;
+          state.palette = palette;
+          document.documentElement.setAttribute('data-palette', palette);
+
+          document.querySelectorAll('.palette-btn').forEach(b => {
+            if (b.dataset.paletteBtn === palette) {
+              b.classList.add('border-accent');
+              b.classList.remove('border-hairline');
+            } else {
+              b.classList.remove('border-accent');
+              b.classList.add('border-hairline');
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
